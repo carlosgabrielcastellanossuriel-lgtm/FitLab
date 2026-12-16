@@ -5,3 +5,9 @@ public class ID_no_encontrado_exception : Exception // hereda de la clase except
     public ID_no_encontrado_exception(string mensaje) : base(mensaje){// Le pasara el mensaje a la clase padre
     }
 }
+
+public class Regla_negocio_exception : Exception // se lanza cuando se incumple una regla de negocio
+{
+    public Regla_negocio_exception(string mensaje) : base(mensaje){// Le pasara el mensaje a la clase padre
+    }
+}

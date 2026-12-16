@@ -10,7 +10,7 @@ public class Cliente : IIdentificador
     public int edad { get; private set; }
     public Rol rol { get; private set; }
 
-    static int proximo_id = 1;
+    // El ID lo asigna la base de datos (EF Core)
     public int ID { get; private set; }
 
     // El descuento ya no se guarda: se calcula según el tipo del cliente
@@ -29,7 +29,6 @@ public class Cliente : IIdentificador
     }
 
     public Membresia? Membresia_cliente { get; private set; } //  Aca estara el objeto completo de la membresia que haya escogido este cliente
-    public List<DateTime> Asistencia { get; private set; } = new List<DateTime>();
 
 
     //**************
@@ -41,16 +40,15 @@ public class Cliente : IIdentificador
         this.nombre = nombre;
         this.rol = rol;
         this.edad = edad;
-        ID = proximo_id++;
+    }
+
+    // Constructor privado vacío que EF Core usa para crear la entidad desde la base de datos
+    private Cliente()
+    {
     }
 
     public void asignar_membresia(Membresia membresia)
     {
         Membresia_cliente = membresia;
-    }
-
-    public void anotar_asistencia()
-    {
-        Asistencia.Add(DateTime.Now);
     }
 }

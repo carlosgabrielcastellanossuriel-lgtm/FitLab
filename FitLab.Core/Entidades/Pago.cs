@@ -4,9 +4,10 @@ namespace FitLab.Core.Entidades;
 
 public class Pago : IIdentificador
 {
-    static int proximo_ID = 1;
     public Membresia membresia { get; private set;}
+    // El ID lo asigna la base de datos (EF Core)
     public int ID { get; private set; }
+    public int MembresiaId { get; private set; } // Clave foránea hacia Membresia
     public DateTime Fecha { get; private set;}
     public decimal monto_pagado { get; private set;}
     
@@ -20,11 +21,11 @@ public class Pago : IIdentificador
         Fecha = DateTime.Now;
 
         monto_pagado = membresia.tarifa;
+    }
 
-        ID = proximo_ID++;
-
-        if (membresia.Estado != Estado_membresia.Activo) membresia.Cambiar_estado(Estado_membresia.Activo); // La membresia estara activa solo cuando se pague 
-
-        membresia.Renovar_membresia();
+    // Constructor privado vacío que EF Core usa para crear la entidad desde la base de datos
+    private Pago()
+    {
+        membresia = null!;
     }
 }

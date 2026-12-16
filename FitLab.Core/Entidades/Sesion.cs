@@ -1,22 +1,40 @@
-﻿using FitLab.Core.Enums; // Para usar Rol
+﻿namespace FitLab.Core.Entidades;
 
-namespace FitLab.Core.Entidades;
-public class Sesion 
+public class Sesion
 {
-    public string? Nombre { get; }
+    // El ID lo asigna la base de datos (EF Core)
+    public int ID { get; private set; }
 
-    public int idUsuario { get; }
-    public Rol? rol { get; }
-    public DateTime Inicio_sesion { get; }
+    public int ClienteId { get; private set; } // Clave foránea hacia Cliente
 
-    public Sesion(string nombre, int idUsuario,  Rol rol)
+    public Cliente Cliente { get; private set; }
+
+    public DateTime Inicio { get; private set; }
+
+    public DateTime? Fin { get; private set; } // null mientras la sesión está abierta
+
+    // Una sesión está activa mientras no tenga fecha de fin
+    public bool Activa => Fin == null;
+
+    //**************
+    // CONSTRUCTOR
+    //**************
+    public Sesion(Cliente cliente)
     {
-        Nombre = nombre;
+        Cliente = cliente;
 
-        this.idUsuario = idUsuario;
+        Inicio = DateTime.Now;
+    }
 
-        this.rol = rol;
+    // Constructor privado vacío que EF Core usa para crear la entidad desde la base de datos
+    private Sesion()
+    {
+        Cliente = null!;
+    }
 
-        Inicio_sesion = DateTime.Now;
+    // Cierra la sesión guardando el momento en que terminó
+    public void Cerrar()
+    {
+        Fin = DateTime.Now;
     }
 }

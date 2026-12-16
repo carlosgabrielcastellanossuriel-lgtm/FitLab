@@ -2,9 +2,12 @@
 
 public class Asistencia
 {
-    public DateTime fecha {get;}
+    // El ID lo asigna la base de datos (EF Core)
+    public int ID { get; private set; }
 
-    public int IdCliente { get; }
+    public DateTime fecha {get; private set;}
+
+    public int IdCliente { get; private set; }
 
     public Asistencia(int idCliente)
     {
@@ -13,11 +16,9 @@ public class Asistencia
         this.IdCliente = idCliente;
     }
 
-    public Asistencia(int idCliente, DateTime fechaLeidaArchivo)
+    // Constructor privado vacío que EF Core usa para crear la entidad desde la base de datos
+    private Asistencia()
     {
-        fecha = fechaLeidaArchivo;
-
-        IdCliente = idCliente;
     }
 
     public override string ToString()
