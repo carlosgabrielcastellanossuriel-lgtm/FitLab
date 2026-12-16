@@ -362,4 +362,9 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 
+# Bases de datos locales de SQLite (FitLab)
+*.db
+*.db-shm
+*.db-wal
+
 AGENTS.md
