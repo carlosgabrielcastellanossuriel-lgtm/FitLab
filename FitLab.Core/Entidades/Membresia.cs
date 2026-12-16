@@ -35,13 +35,17 @@ public class Membresia : IIdentificador
 
     public DateTime fecha_vencimiento { get; private set; }
 
-    static int proximo_ID = 1;
+    // El ID lo asigna la base de datos (EF Core)
     public int ID { get; private set; }
+    public int ClienteId { get; private set; } // Clave foránea hacia Cliente
     public DateTime fecha_inicio { get; private set;}
     public DateTime fecha_creacion { get; private set; }
     public Estado_membresia Estado { get; private set; }
     public decimal descuento { get; private set;}
     public Cliente Propietario { get; private set; }
+
+    // Una membresía está vigente solo si está activa y todavía no vence
+    public bool EstaVigente => Estado == Estado_membresia.Activo && fecha_vencimiento > DateTime.Now;
 
     //**************
     // CONSTRUCTOR
@@ -49,8 +53,6 @@ public class Membresia : IIdentificador
     public Membresia(TipoMembresia tipo, Cliente cliente)
     {
         Tipo = tipo;
-
-        ID = proximo_ID++;
 
         fecha_creacion = DateTime.Now;
 
@@ -63,40 +65,36 @@ public class Membresia : IIdentificador
         descuento = cliente.descuento;
 
         // La primera fecha de vencimiento depende del tipo de membresía
+        fecha_vencimiento = Calcular_fecha_vencimiento(fecha_inicio);
+    }
+
+    // Constructor privado vacío que EF Core usa para crear la entidad desde la base de datos
+    private Membresia()
+    {
+        Propietario = null!;
+    }
+
+    // Registra un pago: activa la membresía y extiende su período.
+    // Si todavía estaba vigente, el nuevo período arranca al vencer el actual;
+    // si ya venció (o estaba inactiva), arranca hoy.
+    public void RegistrarPago()
+    {
+        DateTime desde = EstaVigente ? fecha_vencimiento : DateTime.Now;
+
+        fecha_inicio = desde;
+        fecha_vencimiento = Calcular_fecha_vencimiento(desde);
+        Estado = Estado_membresia.Activo;
+    }
+
+    // Calcula la fecha de vencimiento según el tipo, partiendo de una fecha dada
+    private DateTime Calcular_fecha_vencimiento(DateTime desde)
+    {
         switch (Tipo)
         {
-            case TipoMembresia.Mensual: fecha_vencimiento = fecha_inicio.AddMonths(1); break;
-            case TipoMembresia.Trimestral: fecha_vencimiento = fecha_inicio.AddMonths(3); break;
-            case TipoMembresia.Anual: fecha_vencimiento = fecha_inicio.AddYears(1); break;
-            default: fecha_vencimiento = fecha_inicio; break;
-        }
-    }
-
-    public void Cambiar_estado(Estado_membresia nuevo_estado)
-    {
-        Estado = nuevo_estado;
-    }
-
-    public void Actualizar_fecha_vencimiento(DateTime fecha_actualizada)
-    {
-        fecha_vencimiento = fecha_actualizada;
-    }
-
-    public void Actualizar_fecha_inicio(DateTime fecha_actualizada)
-    {
-        fecha_inicio = fecha_actualizada;
-    }
-
-    public void Renovar_membresia()
-    {
-        Actualizar_fecha_inicio(fecha_vencimiento);
-
-        // La nueva fecha de vencimiento se calcula desde la fecha de vencimiento anterior
-        switch (Tipo)
-        {
-            case TipoMembresia.Mensual: Actualizar_fecha_vencimiento(fecha_vencimiento.AddMonths(1)); break;
-            case TipoMembresia.Trimestral: Actualizar_fecha_vencimiento(fecha_vencimiento.AddMonths(3)); break;
-            case TipoMembresia.Anual: Actualizar_fecha_vencimiento(fecha_vencimiento.AddYears(1)); break;
+            case TipoMembresia.Mensual: return desde.AddMonths(1);
+            case TipoMembresia.Trimestral: return desde.AddMonths(3);
+            case TipoMembresia.Anual: return desde.AddYears(1);
+            default: return desde;
         }
     }
 }
