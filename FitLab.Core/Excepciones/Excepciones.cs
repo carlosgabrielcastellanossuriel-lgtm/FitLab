@@ -11,3 +11,9 @@ public class Regla_negocio_exception : Exception // se lanza cuando se incumple 
     public Regla_negocio_exception(string mensaje) : base(mensaje){// Le pasara el mensaje a la clase padre
     }
 }
+
+public class No_autorizado_exception : Exception // se lanza cuando las credenciales no son válidas
+{
+    public No_autorizado_exception(string mensaje) : base(mensaje){// Le pasara el mensaje a la clase padre
+    }
+}

@@ -12,6 +12,7 @@ public class FitLabDbContext : DbContext, IUnidadDeTrabajo
     public DbSet<Pago> Pagos => Set<Pago>();
     public DbSet<Asistencia> Asistencias => Set<Asistencia>();
     public DbSet<Sesion> Sesiones => Set<Sesion>();
+    public DbSet<Usuario> Usuarios => Set<Usuario>();
 
     // El constructor recibe las opciones (incluida la cadena de conexión) desde afuera
     public FitLabDbContext(DbContextOptions<FitLabDbContext> options) : base(options)

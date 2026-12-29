@@ -15,6 +15,7 @@ public static class DependencyInjection
         services.AddScoped<AsistenciaServicio>();
         services.AddScoped<SesionServicio>();
         services.AddScoped<PanelServicio>();
+        services.AddScoped<UsuarioServicio>();
 
         return services;
     }
