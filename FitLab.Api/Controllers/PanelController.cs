@@ -1,8 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FitLab.Api.Controllers;
 
 [ApiController]
+[Authorize(Roles = "Dueno")]
 [Route("api/panel")]
 public class PanelController : ControllerBase
 {
