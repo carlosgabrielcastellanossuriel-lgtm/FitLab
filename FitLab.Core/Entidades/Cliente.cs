@@ -9,6 +9,7 @@ public class Cliente : IIdentificador
     public string? nombre { get; private set; }
     public int edad { get; private set; }
     public Rol rol { get; private set; }
+    public string? telefono { get; private set; }
 
     // El ID lo asigna la base de datos (EF Core)
     public int ID { get; private set; }
@@ -34,12 +35,13 @@ public class Cliente : IIdentificador
     //**************
     // CONSTRUCTOR
     //**************
-    public Cliente(TipoCliente tipo, string nombre, Rol rol, int edad)
+    public Cliente(TipoCliente tipo, string nombre, Rol rol, int edad, string? telefono = null)
     {
         Tipo = tipo;
         this.nombre = nombre;
         this.rol = rol;
         this.edad = edad;
+        this.telefono = telefono;
     }
 
     // Constructor privado vacío que EF Core usa para crear la entidad desde la base de datos

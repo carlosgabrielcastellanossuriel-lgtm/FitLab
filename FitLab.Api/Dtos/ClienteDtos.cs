@@ -9,7 +9,8 @@ public record RegistrarClienteRequest(
     int Edad,
     TipoCliente Tipo,
     Rol Rol,
-    TipoMembresia TipoMembresia);
+    TipoMembresia TipoMembresia,
+    string? Telefono = null);
 
 // Datos de un cliente que se devuelven al cliente de la API
 public record ClienteResponse(
@@ -18,7 +19,8 @@ public record ClienteResponse(
     int Edad,
     TipoCliente Tipo,
     Rol Rol,
-    MembresiaResponse? Membresia)
+    MembresiaResponse? Membresia,
+    string? Telefono)
 {
     // Convierte la entidad Cliente en su DTO de respuesta
     public static ClienteResponse Desde(Cliente c)
@@ -29,7 +31,8 @@ public record ClienteResponse(
             c.edad,
             c.Tipo,
             c.rol,
-            c.Membresia_cliente is null ? null : MembresiaResponse.Desde(c.Membresia_cliente));
+            c.Membresia_cliente is null ? null : MembresiaResponse.Desde(c.Membresia_cliente),
+            c.telefono);
     }
 }
 

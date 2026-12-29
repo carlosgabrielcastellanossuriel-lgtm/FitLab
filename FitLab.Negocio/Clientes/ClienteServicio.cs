@@ -25,7 +25,8 @@ public class ClienteServicio
         int edad,
         TipoCliente tipo,
         Rol rol,
-        TipoMembresia tipoMembresia)
+        TipoMembresia tipoMembresia,
+        string? telefono = null)
     {
         // El nombre no puede estar vacío
         if (string.IsNullOrWhiteSpace(nombre))
@@ -39,8 +40,27 @@ public class ClienteServicio
             throw new Regla_negocio_exception("La edad no es válida");
         }
 
+        // Se normaliza el teléfono: vacío queda nulo, si viene con texto se dejan solo los dígitos
+        string? telefonoNormalizado = null;
+        if (!string.IsNullOrWhiteSpace(telefono))
+        {
+            var digitos = new string(telefono.Where(char.IsDigit).ToArray());
+
+            if (digitos.Length == 10)
+            {
+                // Un número local de 10 dígitos se convierte en el formato con prefijo 1
+                digitos = "1" + digitos;
+            }
+            else if (!(digitos.Length == 11 && digitos[0] == '1'))
+            {
+                throw new Regla_negocio_exception("El teléfono no es válido");
+            }
+
+            telefonoNormalizado = digitos;
+        }
+
         // Se crea el cliente con el nombre sin espacios sobrantes
-        var cliente = new Cliente(tipo, nombre.Trim(), rol, edad);
+        var cliente = new Cliente(tipo, nombre.Trim(), rol, edad, telefonoNormalizado);
 
         // Se crea la membresía inicial y se asocia al cliente
         var membresia = new Membresia(tipoMembresia, cliente);
@@ -75,6 +95,18 @@ public class ClienteServicio
     public async Task<List<Cliente>> ObtenerTodos()
     {
         return await _clientes.ObtenerTodos();
+    }
+
+    // Devuelve los clientes que deben cobrarse: sin membresía o con semáforo distinto de Verde,
+    // mostrando primero los que están en Rojo
+    public async Task<List<Cliente>> ObtenerPorCobrar()
+    {
+        var clientes = await _clientes.ObtenerTodos();
+
+        return clientes
+            .Where(c => c.Membresia_cliente is null || c.Membresia_cliente.Semaforo != SemaforoPago.Verde)
+            .OrderBy(c => (c.Membresia_cliente?.Semaforo ?? SemaforoPago.Rojo) == SemaforoPago.Rojo ? 0 : 1)
+            .ToList();
     }
 
     // Busca clientes por nombre; si el texto es nulo o tiene menos de 2 caracteres
