@@ -150,6 +150,33 @@ namespace FitLab.Infraestructura.Migrations
                     b.ToTable("Sesiones");
                 });
 
+            modelBuilder.Entity("FitLab.Core.Entidades.Usuario", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ClaveHash")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("NombreUsuario")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Rol")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("NombreUsuario")
+                        .IsUnique();
+
+                    b.ToTable("Usuarios");
+                });
+
             modelBuilder.Entity("FitLab.Core.Entidades.Asistencia", b =>
                 {
                     b.HasOne("FitLab.Core.Entidades.Cliente", null)

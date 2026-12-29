@@ -27,3 +27,10 @@ public enum SemaforoPago
     Amarillo,
     Rojo
 }
+
+// Roles de los usuarios que pueden entrar al sistema
+public enum RolUsuario
+{
+    Dueno,
+    Recepcion
+}
