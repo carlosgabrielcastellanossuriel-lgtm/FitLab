@@ -3,4 +3,5 @@
 <Project Path="FitLab.Core/FitLab.Core.csproj" />
 <Project Path="FitLab.Infraestructura/FitLab.Infraestructura.csproj" />
 <Project Path="FitLab.Negocio/FitLab.Negocio.csproj" />
+<Project Path="FitLab.Tests/FitLab.Tests.csproj" />
 </Solution>
