@@ -1,4 +1,5 @@
 using FitLab.Api.Dtos;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FitLab.Api.Controllers;
@@ -25,7 +26,8 @@ public class PagosController : ControllerBase
         return CreatedAtAction(nameof(Registrar), new { id = pago.ID }, respuesta);
     }
 
-    // GET: api/Pagos/ingresos?anio=2026&mes=12 -> devuelve el total de ingresos del mes
+    // GET: api/Pagos/ingresos?anio=2026&mes=12 -> devuelve el total de ingresos del mes (solo dueño)
+    [Authorize(Roles = "Dueno")]
     [HttpGet("ingresos")]
     public async Task<ActionResult<IngresosResponse>> IngresosDelMes([FromQuery] int anio, [FromQuery] int mes)
     {

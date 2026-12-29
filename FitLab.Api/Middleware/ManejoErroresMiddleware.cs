@@ -30,6 +30,11 @@ public class ManejoErroresMiddleware
             // Regla de negocio incumplida -> 400 Bad Request
             await EscribirErrorAsync(context, StatusCodes.Status400BadRequest, ex.Message);
         }
+        catch (No_autorizado_exception ex)
+        {
+            // Credenciales inválidas o acceso no permitido -> 401 Unauthorized
+            await EscribirErrorAsync(context, StatusCodes.Status401Unauthorized, ex.Message);
+        }
         catch (Exception ex)
         {
             // Cualquier otro error se registra para depuración y se devuelve un mensaje genérico -> 500
