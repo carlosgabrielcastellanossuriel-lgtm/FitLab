@@ -32,3 +32,25 @@ public record ClienteResponse(
             c.Membresia_cliente is null ? null : MembresiaResponse.Desde(c.Membresia_cliente));
     }
 }
+
+// Datos resumidos de un cliente que se devuelven al buscar por nombre
+public record ClienteResumenResponse(
+    int Id,
+    string? Nombre,
+    TipoMembresia? TipoMembresia,
+    SemaforoPago Semaforo,
+    DateTime? FechaVencimiento)
+{
+    // Convierte la entidad Cliente en su DTO resumido; sin membresía el semáforo es Rojo
+    public static ClienteResumenResponse Desde(Cliente c)
+    {
+        var membresia = c.Membresia_cliente;
+
+        return new ClienteResumenResponse(
+            c.ID,
+            c.nombre,
+            membresia?.Tipo,
+            membresia?.Semaforo ?? SemaforoPago.Rojo,
+            membresia?.fecha_vencimiento);
+    }
+}

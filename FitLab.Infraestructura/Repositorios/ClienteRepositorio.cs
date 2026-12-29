@@ -29,6 +29,18 @@ public class ClienteRepositorio : IClienteRepositorio
             .ToListAsync();
     }
 
+    // Busca clientes cuyo nombre contiene el texto, con su membresía asociada,
+    // ordenados por nombre y con un máximo de 20 resultados
+    public async Task<List<Cliente>> Buscar(string texto)
+    {
+        return await _context.Clientes
+            .Include(c => c.Membresia_cliente)
+            .Where(c => EF.Functions.Like(c.nombre, $"%{texto}%"))
+            .OrderBy(c => c.nombre)
+            .Take(20)
+            .ToListAsync();
+    }
+
     // Solo marca el cliente como nuevo; la inserción real ocurre al llamar a Guardar
     public void Agregar(Cliente cliente)
     {

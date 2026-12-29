@@ -11,7 +11,8 @@ public record MembresiaResponse(
     decimal Tarifa,
     DateTime FechaInicio,
     DateTime FechaVencimiento,
-    bool Vigente)
+    bool Vigente,
+    SemaforoPago Semaforo)
 {
     // Convierte la entidad Membresia en su DTO de respuesta
     public static MembresiaResponse Desde(Membresia m)
@@ -23,6 +24,7 @@ public record MembresiaResponse(
             m.tarifa,
             m.fecha_inicio,
             m.fecha_vencimiento,
-            m.EstaVigente);
+            m.EstaVigente,
+            m.Semaforo);
     }
 }
