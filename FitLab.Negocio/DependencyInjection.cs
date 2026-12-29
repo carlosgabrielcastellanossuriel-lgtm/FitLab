@@ -10,6 +10,8 @@ public static class DependencyInjection
     {
         // Cada servicio de negocio se registra con ámbito por petición (scoped)
         services.AddScoped<ClienteServicio>();
+        services.AddScoped<MembresiaServicio>();
+        services.AddScoped<PagoServicio>();
 
         return services;
     }
