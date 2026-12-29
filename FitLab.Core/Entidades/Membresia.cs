@@ -47,6 +47,25 @@ public class Membresia : IIdentificador
     // Una membresía está vigente solo si está activa y todavía no vence
     public bool EstaVigente => Estado == Estado_membresia.Activo && fecha_vencimiento > DateTime.Now;
 
+    // Semáforo de pago calculado: rojo si no está vigente, amarillo si vence en 3 días o menos, verde si no
+    public SemaforoPago Semaforo
+    {
+        get
+        {
+            if (!EstaVigente)
+            {
+                return SemaforoPago.Rojo;
+            }
+
+            if (fecha_vencimiento <= DateTime.Now.AddDays(3))
+            {
+                return SemaforoPago.Amarillo;
+            }
+
+            return SemaforoPago.Verde;
+        }
+    }
+
     //**************
     // CONSTRUCTOR
     //**************

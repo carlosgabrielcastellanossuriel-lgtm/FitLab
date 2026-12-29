@@ -76,4 +76,18 @@ public class ClienteServicio
     {
         return await _clientes.ObtenerTodos();
     }
+
+    // Busca clientes por nombre; si el texto es nulo o tiene menos de 2 caracteres
+    // (tras quitar espacios), devuelve una lista vacía sin consultar la base de datos
+    public async Task<List<Cliente>> Buscar(string? texto)
+    {
+        var filtro = texto?.Trim();
+
+        if (string.IsNullOrEmpty(filtro) || filtro.Length < 2)
+        {
+            return new List<Cliente>();
+        }
+
+        return await _clientes.Buscar(filtro);
+    }
 }

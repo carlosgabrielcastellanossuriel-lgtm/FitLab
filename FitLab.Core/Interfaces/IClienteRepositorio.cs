@@ -10,6 +10,9 @@ public interface IClienteRepositorio
     // Devuelve todos los clientes
     Task<List<Cliente>> ObtenerTodos();
 
+    // Busca clientes cuyo nombre contiene el texto indicado
+    Task<List<Cliente>> Buscar(string texto);
+
     // Marca un cliente nuevo para insertarlo (se guarda al llamar a Guardar)
     void Agregar(Cliente cliente);
 }

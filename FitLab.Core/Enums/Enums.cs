@@ -19,3 +19,11 @@ public enum Rol
     Cliente,
     Coach
 }
+
+// Semáforo de pago de una membresía según su vencimiento
+public enum SemaforoPago
+{
+    Verde,
+    Amarillo,
+    Rojo
+}

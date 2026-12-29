@@ -39,6 +39,15 @@ public class ClientesController : ControllerBase
         return Ok(clientes.Select(ClienteResponse.Desde).ToList());
     }
 
+    // GET: api/Clientes/buscar?texto=... -> busca clientes por nombre
+    [HttpGet("buscar")]
+    public async Task<ActionResult<List<ClienteResumenResponse>>> Buscar([FromQuery] string? texto)
+    {
+        var clientes = await _clientes.Buscar(texto);
+
+        return Ok(clientes.Select(ClienteResumenResponse.Desde).ToList());
+    }
+
     // GET: api/Clientes/5 -> devuelve un cliente por su ID
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ClienteResponse>> ObtenerPorId(int id)

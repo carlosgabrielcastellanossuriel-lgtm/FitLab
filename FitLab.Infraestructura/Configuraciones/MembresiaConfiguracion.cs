@@ -18,9 +18,10 @@ public class MembresiaConfiguracion : IEntityTypeConfiguration<Membresia>
         // Precisión del descuento (hasta 999.99)
         builder.Property(m => m.descuento).HasPrecision(5, 2);
 
-        // La tarifa y EstaVigente son calculadas, no se guardan en la tabla
+        // La tarifa, EstaVigente y Semaforo son calculadas, no se guardan en la tabla
         builder.Ignore(m => m.tarifa);
         builder.Ignore(m => m.EstaVigente);
+        builder.Ignore(m => m.Semaforo);
 
         // Relación uno a uno: una membresía pertenece a un cliente
         // y el cliente tiene como máximo una membresía
