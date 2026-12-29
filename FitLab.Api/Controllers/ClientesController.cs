@@ -23,7 +23,8 @@ public class ClientesController : ControllerBase
             request.Edad,
             request.Tipo,
             request.Rol,
-            request.TipoMembresia);
+            request.TipoMembresia,
+            request.Telefono);
 
         var respuesta = ClienteResponse.Desde(cliente);
 
