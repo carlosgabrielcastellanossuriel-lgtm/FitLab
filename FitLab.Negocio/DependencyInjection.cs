@@ -8,7 +8,13 @@ public static class DependencyInjection
     // Método de extensión para que la API solo tenga que llamar a services.AddNegocio()
     public static IServiceCollection AddNegocio(this IServiceCollection services)
     {
-        // Por ahora no hay servicios que registrar; se devuelve la colección tal cual
+        // Cada servicio de negocio se registra con ámbito por petición (scoped)
+        services.AddScoped<ClienteServicio>();
+        services.AddScoped<MembresiaServicio>();
+        services.AddScoped<PagoServicio>();
+        services.AddScoped<AsistenciaServicio>();
+        services.AddScoped<SesionServicio>();
+
         return services;
     }
 }
